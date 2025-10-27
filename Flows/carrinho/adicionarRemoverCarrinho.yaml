@@ -1,0 +1,87 @@
+appId: com.saucelabs.mydemoapp.rn
+---
+- launchApp:
+    clearState: true
+
+# Verifica que está na pag principal/catalago
+- assertVisible: Products
+
+- copyTextFrom:
+    childOf:
+      text: store item
+      index: 1
+    text: store item text
+- evalScript: ${output.nomeProdutoSelecionado = maestro.copiedText}
+- evalScript: ${console.log(output.nomeProdutoSelecionado)}
+
+- copyTextFrom:
+    childOf:
+      text: store item
+      index: 1
+    text: store item price
+- evalScript: ${output.valorProdutoSelecionado = maestro.copiedText}
+- evalScript: ${console.log(output.valorProdutoSelecionado)}
+
+- tapOn: ${output.nomeProdutoSelecionado}
+
+
+
+- assertVisible: ${output.nomeProdutoSelecionado}
+- assertVisible: ${output.valorProdutoSelecionado}
+
+
+- scrollUntilVisible:
+    element: Add To Cart button
+- tapOn: counter minus button
+- assertVisible: 
+    text: Add To Cart button
+    enabled: false
+- tapOn: counter plus button
+- assertVisible: 
+    text: Add To Cart button
+    enabled: true
+- tapOn: Add To Cart button
+- tapOn: cart badge
+- assertVisible: My Cart
+
+- tapOn: Remove Item
+- assertVisible: No Items
+- tapOn: Go Shopping button
+
+# Verifica que está na pag principal/catalago
+- assertVisible: Products
+
+- copyTextFrom:
+    childOf:
+      text: store item
+      index: 0
+    text: store item text
+- evalScript: ${output.nomeProdutoSelecionado = maestro.copiedText}
+- evalScript: ${console.log(output.nomeProdutoSelecionado)}
+
+- copyTextFrom:
+    childOf:
+      text: store item
+      index: 0
+    text: store item price
+- evalScript: ${output.valorProdutoSelecionado = maestro.copiedText}
+- evalScript: ${console.log(output.valorProdutoSelecionado)}
+
+- tapOn: ${output.nomeProdutoSelecionado}
+- scrollUntilVisible:
+    element: Add To Cart button
+- tapOn: red circle
+- tapOn: counter minus button
+- assertVisible: 
+    text: Add To Cart button
+    enabled: false
+- tapOn: counter plus button
+- assertVisible: 
+    text: Add To Cart button
+    enabled: true
+- tapOn: Add To Cart button
+- tapOn: cart badge
+- assertVisible: My Cart
+- assertVisible: red circle
+- tapOn: Remove Item
+- assertVisible: No Items

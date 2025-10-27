@@ -1,0 +1,194 @@
+appId: com.saucelabs.mydemoapp.rn
+jsEngine: graaljs
+env:
+  USERNAME: bob@example.com
+  PASSWORD: 10203040
+---
+- launchApp:
+    clearState: true
+
+#Verifica se está na pag principal do app
+- assertVisible: Products
+
+- copyTextFrom:
+    childOf:
+      text: store item
+      index: 0
+    text: store item text
+- evalScript: ${output.nomeProdutoSelecionado = maestro.copiedText}
+- evalScript: ${console.log(output.nomeProdutoSelecionado)}
+
+- copyTextFrom:
+    childOf:
+      text: store item
+      index: 0
+    text: store item price
+- evalScript: ${output.valorProdutoSelecionado = maestro.copiedText}
+- evalScript: ${console.log(output.valorProdutoSelecionado)}
+
+- tapOn: ${output.nomeProdutoSelecionado}
+
+
+
+- assertVisible: ${output.nomeProdutoSelecionado}
+- assertVisible: ${output.valorProdutoSelecionado}
+
+# scrolla até botão de adicionar carrinho
+- scrollUntilVisible:
+    element:
+      text: Add To Cart button
+
+- tapOn: Add To Cart
+
+
+# icone carrinho
+- tapOn: cart badge
+
+# verifica se a tela do carrinho foi aberta corretamente
+- assertVisible: My Cart
+- tapOn: Proceed To Checkout
+
+- assertVisible: Login
+- tapOn: Username input field
+- inputText: ${USERNAME}
+- pressKey: Enter
+
+- tapOn: Password input field
+- inputText: ${PASSWORD}
+- pressKey: Enter
+
+- tapOn: Login button
+
+# tela de Checkout > Shipping Address
+- assertVisible: Enter a shipping address
+
+- tapOn: Full Name* input field
+- evalScript: ${output.fullNameShipping = faker.name().fullName()}
+- inputText: ${output.fullNameShipping}
+- evalScript: ${console.log(output.fullNameShipping)}
+- pressKey: Enter
+
+- tapOn: Address Line 1* input field
+- evalScript: ${output.addressShipping = faker.address().streetAddress()}
+- inputText: ${output.addressShipping}
+- evalScript: ${console.log(output.addressShipping)}
+- pressKey: Enter
+
+- tapOn: City* input field
+- evalScript: ${output.cityShipping = faker.address().cityName()}
+- inputText: ${output.cityShipping}
+- evalScript: ${console.log(output.cityShipping)}
+- pressKey: Enter
+
+- tapOn: State/Region input field
+- evalScript: ${output.stateShipping = faker.address().state()}
+- inputText: ${output.stateShipping}
+- evalScript: ${console.log(output.stateShipping)}
+- pressKey: Enter
+
+- tapOn: Zip Code* input field
+- evalScript: ${output.zipCodeShipping = faker.address().zipCode()}
+- inputText: ${output.zipCodeShipping}
+- evalScript: ${console.log(output.zipCodeShipping)}
+- pressKey: Enter
+
+- tapOn: Country* input field
+- evalScript: = ${output.countryShipping = faker.address().country()}
+- inputText: ${output.countryShipping}
+- evalScript: ${console.log(output.countryShipping)}
+- pressKey: Enter
+
+- tapOn: To Payment button
+
+# tela de checkout > Payment method
+- assertVisible: Enter a payment method
+
+- tapOn: Full Name* input field
+- evalScript: ${output.fullNamePayment = faker.name().fullName()}
+- inputText: ${output.fullNamePayment}
+- evalScript: ${console.log(output.fullNamePayment)}
+- pressKey: Enter
+
+
+- evalScript: ${output.cc = faker.expression('#{finance.creditcard MASTERCARD}')}
+- evalScript: ${output.cartaoFormatado = output.cc.replaceAll(/[^0-9]/g, '')}
+- evalScript: ${console.log(output.cartaoFormatado)}
+- tapOn: Card Number* input field
+- inputText: ${output.cartaoFormatado}
+- pressKey: Enter
+
+- tapOn: Expiration Date* input field
+- inputText: "1033"
+- pressKey: Enter
+
+- tapOn: Security Code* input field
+- evalScript: ${output.securityCode = faker.expression("#{number.numberBetween '100' '999'}")}
+- evalScript: ${console.log(output.securityCode)}
+- inputText: ${output.securityCode}
+- pressKey: Enter
+- tapOn: Review Order button
+
+# tela de checkout > review order
+- assertVisible: Review your order
+
+- copyTextFrom:
+    childOf: 
+      text: product row
+      index: 0
+    text: product label
+- evalScript: ${output.nomeProdutoReview = maestro.copiedText}
+- evalScript: ${console.log(output.nomeProdutoReview)}
+
+- copyTextFrom:
+    childOf: 
+      text: product row
+      index: 0
+    text: product price
+- evalScript: ${output.valorProdutoReview = maestro.copiedText}
+- evalScript: ${console.log(output.valorProdutoReview)}
+
+- assertTrue:
+    condition: ${(output.nomeProdutoSelecionado == output.nomeProdutoReview) && (output.valorProdutoSelecionado == output.valorProdutoReview)  }
+
+
+- scrollUntilVisible:
+    centerElement: true
+    element:
+      text: Payment Method
+
+- assertVisible:
+    text: ".*${output.fullNameShipping}.*"
+- assertVisible:
+    text: ".*${output.addressShipping}.*"
+- assertVisible:
+    text: ".*${output.cityShipping}.*"
+- assertVisible:
+    text: ".*${output.stateShipping}.*"
+- assertVisible:
+    text: ".*${output.zipCodeShipping}.*"
+- assertVisible:
+    text: ".*${output.countryShipping}.*"
+
+- scrollUntilVisible:
+    centerElement: true
+    element:
+      text: checkout billing address
+
+- copyTextFrom:
+    childOf:
+      text: checkout payment info
+    index: 3
+- evalScript: ${console.log(maestro.copiedText)}
+- evalScript: ${output.ccReview = maestro.copiedText.replaceAll(' ','')}
+
+- assertTrue: ${output.cartaoFormatado == output.ccReview }
+
+- assertVisible:
+    text: ".*${output.fullNamePayment}.*"
+- assertVisible:
+    text: "Exp: 10/33"
+
+- tapOn: 
+    text: Place Order
+
+- assertVisible: Thank you for your order

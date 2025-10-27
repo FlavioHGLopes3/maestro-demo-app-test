@@ -1,0 +1,19 @@
+appId: com.saucelabs.mydemoapp.rn
+env:
+  INVALID_USERNAME: teste@email.com
+  INVALID_PASSWORD: 30032004
+---
+# Verifica se está na pag principal do app
+- assertVisible: Products
+
+- tapOn: open menu
+- tapOn: menu item log in
+- assertVisible: Login
+- tapOn: Username input field
+- inputText: ${INVALID_USERNAME}
+- pressKey: Enter
+- tapOn: Password input field
+- inputText: ${INVALID_PASSWORD}
+- pressKey: Enter
+- tapOn: Login button
+- assertVisible: generic-error-message

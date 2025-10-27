@@ -1,0 +1,18 @@
+appId: com.saucelabs.mydemoapp.rn
+---
+# Reinicia o app no início dos testes
+- launchApp:
+    clearState: true
+
+# Executa o fluxo de venda sem ter feito o login
+- runFlow: Flows/vendas/vendaDeslogado.yaml
+
+# Executa o fluxo de venda já logado no app
+- runFlow: Flows/vendas/vendaLogado.yaml
+
+# Executa o fluxo de adicionar e remover carrinho
+- runFlow: Flows/carrinho/adicionarRemoverCarrinho.yaml
+
+# Encerra o app ao final do teste
+- stopApp:
+    appId: com.saucelabs.mydemoapp.rn

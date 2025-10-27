@@ -1,0 +1,17 @@
+appId: com.saucelabs.mydemoapp.rn
+env:
+  VALID_USERNAME: bob@example.com
+  VALID_PASSWORD: 10203040
+---
+- assertVisible: Login
+
+- tapOn: Username input field
+- eraseText
+- inputText: ${VALID_USERNAME}
+- pressKey: Enter
+- tapOn: Password input field
+- eraseText
+- inputText: ${VALID_PASSWORD}
+- pressKey: Enter
+- tapOn: Login button
+- assertVisible: Products
