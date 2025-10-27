@@ -8,7 +8,7 @@ Este projeto contém testes automatizados utilizando **Maestro** para a aplicaç
 
 O **My App Demo** é um aplicativo de demonstração Android fornecido pelo Sauce Labs, disponível no repositório oficial:
 
-- Repositório: [https://github.com/saucelabs/my-demo-app-android](https://github.com/saucelabs/my-demo-app-android)
+- Repositório: [https://github.com/saucelabs/my-demo-app-android](https://github.com/saucelabs/my-demo-app-android/releases)
 - Funcionalidades principais:
   - Login e Logout
   - Navegação entre telas
